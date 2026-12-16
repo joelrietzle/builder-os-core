@@ -1,0 +1,70 @@
+{
+  "schema_version": "4-fixture-1",
+  "synthetic": true,
+  "currency": "SEK",
+  "warning": "Påhittade produkter, priser, tider och byggförutsättningar. Endast utvecklingsdata; ingen verklig katalog eller bygganvisning.",
+  "company_id": "DEMO-COMPANY",
+  "rule_version": "DEMO-RULES-R1",
+  "material_markup": "0.20",
+  "labor_sales_hour_minor": 65000,
+  "internal_labor_hour_minor": 35000,
+  "floor_waste_rate": "0.07",
+  "approved_for": "synthetic_fixture_only",
+  "skirting_method": "ceil_each_reviewed_cut_length_no_offcut_reuse",
+  "skirting_stock_length_m": "2.40",
+  "skirting_splicing_allowed": true,
+  "skirting_extra_cut_allowance_m": "0",
+  "cut_allowance_note": "Noll är ett uttryckligt syntetiskt testantagande. Verklig mall måste bedöma änd-/kap- och anslutningstillägg.",
+  "labor_rules": [
+    {
+      "id": "SETUP",
+      "basis": "fixed",
+      "hours": "2"
+    },
+    {
+      "id": "REMOVE",
+      "basis": "floor_net_m2",
+      "hours_per_unit": "0.10"
+    },
+    {
+      "id": "LAY",
+      "basis": "floor_net_m2",
+      "hours_per_unit": "0.20"
+    },
+    {
+      "id": "SKIRT",
+      "basis": "skirting_net_m",
+      "hours_per_unit": "0.10"
+    },
+    {
+      "id": "FINISH",
+      "basis": "fixed",
+      "hours": "0.50"
+    }
+  ],
+  "fixed_lines": [
+    {
+      "id": "FREIGHT",
+      "cost_minor": 60000,
+      "sales_minor": 60000
+    },
+    {
+      "id": "DISPOSAL",
+      "cost_minor": 40000,
+      "sales_minor": 40000
+    }
+  ],
+  "mounting_quantity": "1",
+  "transition_quantity": "1",
+  "compatibility": {
+    "system_review": "synthetic_only",
+    "moisture_barrier": "reviewed_not_required_in_fixture",
+    "accessory_package_valid_for": [
+      "000FLOOR-A",
+      "000FLOOR-B"
+    ]
+  },
+  "demo_vat_rate": "0.25",
+  "tax_note": "Parameter för aritmetiskt test. Inget ROT eller faktisk skatterättslig bedömning.",
+  "source_ref": "SYN-COMPANY-RULES"
+}

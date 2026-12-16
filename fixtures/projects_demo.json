@@ -1,0 +1,137 @@
+{
+  "schema_version": "4-fixture-1",
+  "synthetic": true,
+  "currency": "SEK",
+  "warning": "Påhittade produkter, priser, tider och byggförutsättningar. Endast utvecklingsdata; ingen verklig katalog eller bygganvisning.",
+  "projects": [
+    {
+      "id": "DEMO-P-001",
+      "revision_id": "R1",
+      "price_book_id": "DEMO-PRICE-R1",
+      "rule_version": "DEMO-RULES-R1",
+      "floor_sku": "000FLOOR-A",
+      "rooms": [
+        {
+          "id": "ROOM-1",
+          "length_m": "5",
+          "width_m": "4",
+          "dimensions_confirmed": true,
+          "source_ref": "SYN-MEASURE-R1",
+          "skirting_segments_m": [
+            "5",
+            "4",
+            "5",
+            "3"
+          ],
+          "skirting_cut_allowances_m": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "skirting_cut_lengths_reviewed": true
+        }
+      ],
+      "scope": {
+        "setup_and_protection": "included",
+        "furniture": "customer_handles",
+        "known_floor_and_skirting_removal": "included",
+        "substrate_condition": "reviewed_fixture_suitable",
+        "additional_preparation": "reviewed_not_required",
+        "floor_laying": "included",
+        "skirting": "included",
+        "transitions": "included",
+        "disposal": "included",
+        "cleanup": "included",
+        "freight": "included"
+      },
+      "product_conditions_reviewed_for": "synthetic_fixture_only"
+    },
+    {
+      "id": "DEMO-P-001",
+      "revision_id": "R2",
+      "price_book_id": "DEMO-PRICE-R1",
+      "rule_version": "DEMO-RULES-R1",
+      "floor_sku": "000FLOOR-A",
+      "rooms": [
+        {
+          "id": "ROOM-1",
+          "length_m": "6",
+          "width_m": "4",
+          "dimensions_confirmed": true,
+          "source_ref": "SYN-MEASURE-R2",
+          "skirting_segments_m": [
+            "6",
+            "4",
+            "6",
+            "3"
+          ],
+          "skirting_cut_allowances_m": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "skirting_cut_lengths_reviewed": true
+        }
+      ],
+      "scope": {
+        "setup_and_protection": "included",
+        "furniture": "customer_handles",
+        "known_floor_and_skirting_removal": "included",
+        "substrate_condition": "reviewed_fixture_suitable",
+        "additional_preparation": "reviewed_not_required",
+        "floor_laying": "included",
+        "skirting": "included",
+        "transitions": "included",
+        "disposal": "included",
+        "cleanup": "included",
+        "freight": "included"
+      },
+      "product_conditions_reviewed_for": "synthetic_fixture_only"
+    },
+    {
+      "id": "DEMO-P-001",
+      "revision_id": "R3",
+      "price_book_id": "DEMO-PRICE-R1",
+      "rule_version": "DEMO-RULES-R1",
+      "floor_sku": "000FLOOR-A",
+      "rooms": [
+        {
+          "id": "ROOM-1",
+          "length_m": "6",
+          "width_m": "5",
+          "dimensions_confirmed": true,
+          "source_ref": "SYN-MEASURE-R3",
+          "skirting_segments_m": [
+            "6",
+            "5",
+            "6",
+            "4"
+          ],
+          "skirting_cut_allowances_m": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "skirting_cut_lengths_reviewed": true
+        }
+      ],
+      "scope": {
+        "setup_and_protection": "included",
+        "furniture": "customer_handles",
+        "known_floor_and_skirting_removal": "included",
+        "substrate_condition": "reviewed_fixture_suitable",
+        "additional_preparation": "reviewed_not_required",
+        "floor_laying": "included",
+        "skirting": "included",
+        "transitions": "included",
+        "disposal": "included",
+        "cleanup": "included",
+        "freight": "included"
+      },
+      "product_conditions_reviewed_for": "synthetic_fixture_only"
+    }
+  ]
+}

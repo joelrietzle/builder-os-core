@@ -1,0 +1,235 @@
+{
+  "schema_version": "4-fixture-1",
+  "synthetic": true,
+  "currency": "SEK",
+  "warning": "Påhittade produkter, priser, tider och byggförutsättningar. Endast utvecklingsdata; ingen verklig katalog eller bygganvisning.",
+  "interpretation": "Varje fall isoleras. base_case anger ärvda förutsättningar, inte delad muterbar data. Overrides är läsbara sökvägar i denna testspecifikation, inte ett JSON Patch-API.",
+  "cases": [
+    {
+      "id": "V4-01",
+      "purpose": "Basjobb genom hela kedjan",
+      "project": "R1",
+      "events": [
+        "review",
+        "export_quote",
+        "export_purchase",
+        "record_order_from_orders_demo",
+        "register_customer_acceptance_with_reference"
+      ]
+    },
+    {
+      "id": "V4-02",
+      "purpose": "Större jobb efter bekräftat köp",
+      "base_case": "V4-01",
+      "project": "R2",
+      "events": [
+        "propose_scope_change"
+      ],
+      "commercial_price_policy": "keep_accepted_price_book"
+    },
+    {
+      "id": "V4-03",
+      "purpose": "En export är inte ett köp",
+      "project": "R1",
+      "events": [
+        "review",
+        "export_purchase"
+      ],
+      "order_history_confirmed_complete": false
+    },
+    {
+      "id": "V4-04",
+      "purpose": "Bekräftelse och faktura dubblar inte ordermängd",
+      "base_case": "V4-01",
+      "events": [
+        "attach_invoice_alias",
+        "repeat_same_order_import"
+      ]
+    },
+    {
+      "id": "V4-05",
+      "purpose": "Okänd orderhistorik",
+      "base_case": "V4-02",
+      "overrides": {
+        "order_history_confirmed_complete": false
+      }
+    },
+    {
+      "id": "V4-06",
+      "purpose": "Byte av golv efter köp kräver beslut om gamla varan",
+      "base_case": "V4-01",
+      "overrides": {
+        "floor_sku": "000FLOOR-B"
+      },
+      "events": [
+        "propose_scope_change"
+      ]
+    },
+    {
+      "id": "V4-07",
+      "purpose": "Integrerad baksida och extra foam krockar",
+      "project": "R1",
+      "overrides": {
+        "extra_material": {
+          "sku": "000FOAM",
+          "quantity": "1"
+        }
+      }
+    },
+    {
+      "id": "V4-08",
+      "purpose": "Saknad förpackningstäckning",
+      "project": "R1",
+      "overrides": {
+        "catalog.000FLOOR-A.coverage_m2": null
+      }
+    },
+    {
+      "id": "V4-09",
+      "purpose": "m²-pris normaliseras till orderpaket",
+      "project": "R1",
+      "overrides": {
+        "catalog.000FLOOR-A.purchase_price_minor": 25000,
+        "catalog.000FLOOR-A.price_unit": "m2"
+      }
+    },
+    {
+      "id": "V4-10",
+      "purpose": "Dyrare inköp ändrar kostnad, inte accepterat pris",
+      "base_case": "V4-01",
+      "overrides": {
+        "order.line_1.unit_price_minor": 57000
+      },
+      "events": [
+        "record_confirmed_cost_correction"
+      ]
+    },
+    {
+      "id": "V4-11",
+      "purpose": "Okänd intern timkostnad är inte noll",
+      "project": "R1",
+      "overrides": {
+        "internal_labor_hour_minor": null
+      }
+    },
+    {
+      "id": "V4-12",
+      "purpose": "Andra ändringen använder rätt accepterad bas",
+      "base_case": "V4-02",
+      "events": [
+        "register_R2_acceptance_with_reference",
+        "record_two_additional_floor_packs_at_55000_minor",
+        "propose_R3"
+      ],
+      "project": "R3"
+    },
+    {
+      "id": "V4-13",
+      "purpose": "Mindre jobb ger överskott, inte automatiskt återköp",
+      "base_case": "V4-01",
+      "overrides": {
+        "room.length_m": "4",
+        "room.width_m": "4",
+        "room.skirting_segments_m": [
+          "4",
+          "4",
+          "4",
+          "3"
+        ]
+      },
+      "events": [
+        "propose_scope_reduction"
+      ]
+    },
+    {
+      "id": "V4-14",
+      "purpose": "Egen kapplan blir inaktuell vid ändrade sträckor",
+      "base_case": "V4-01",
+      "overrides": {
+        "skirting_plan": {
+          "kind": "user_reviewed",
+          "pieces": 9,
+          "scope_revision": "R1",
+          "source_ref": "SYN-USER-CUTPLAN",
+          "reason": "Exempel på externt granskad kapplan; tillverkningsinstruktion saknas i fixture."
+        }
+      },
+      "events": [
+        "change_room_to_R2"
+      ]
+    },
+    {
+      "id": "V4-15",
+      "purpose": "Två källor anger olika täckning",
+      "project": "R1",
+      "overrides": {
+        "additional_coverage_claim": {
+          "sku": "000FLOOR-A",
+          "coverage_m2": "2.40",
+          "source_ref": "SYN-CONFLICT"
+        }
+      }
+    },
+    {
+      "id": "V4-16",
+      "purpose": "Saknat materialpris blockeras",
+      "project": "R1",
+      "overrides": {
+        "catalog.000FLOOR-A.purchase_price_minor": null
+      }
+    },
+    {
+      "id": "V4-17",
+      "purpose": "Halvöre avrundas per rad bort från noll",
+      "standalone_lines": [
+        {
+          "quantity": "0.5",
+          "unit_price_minor": 1
+        },
+        {
+          "quantity": "0.5",
+          "unit_price_minor": 1
+        },
+        {
+          "quantity": "-0.5",
+          "unit_price_minor": 1
+        }
+      ]
+    },
+    {
+      "id": "V4-18",
+      "purpose": "Kundexport visar försäljning, aldrig intern kalkyl",
+      "base_case": "V4-01",
+      "events": [
+        "export_customer_pdf"
+      ]
+    },
+    {
+      "id": "V4-19",
+      "purpose": "Kapad sockel kan inte nettas som hela handelslängder",
+      "base_case": "V4-02",
+      "overrides": {
+        "skirting_cut_state": "cutting_started"
+      }
+    },
+    {
+      "id": "V4-20",
+      "purpose": "Väntande förslag summeras inte till nytt pristillägg",
+      "base_case": "V4-02",
+      "events": [
+        "propose_R3_without_R2_acceptance_or_extra_order"
+      ],
+      "project": "R3"
+    },
+    {
+      "id": "V4-21",
+      "purpose": "Kap-/anslutningstillägg ändrar antal vid längdgräns",
+      "standalone_segment": {
+        "net_length_m": "2.40",
+        "reviewed_allowance_m": "0.02",
+        "stock_length_m": "2.40",
+        "splicing_allowed": true
+      }
+    }
+  ]
+}

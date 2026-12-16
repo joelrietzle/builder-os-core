@@ -1,0 +1,5 @@
+supplier_id,order_number,line_id,project_id,sku,order_unit,quantity,unit_price_minor,currency,amount_basis,source_ref
+DEMO-SUPPLIER,DEMO-ORDER-001,1,DEMO-P-001,000FLOOR-A,pack,10,55000,SEK,purchase_ex_vat,SYN-ORDER-001
+DEMO-SUPPLIER,DEMO-ORDER-001,2,DEMO-P-001,000SKIRT,piece,10,9600,SEK,purchase_ex_vat,SYN-ORDER-001
+DEMO-SUPPLIER,DEMO-ORDER-001,3,DEMO-P-001,000MOUNT,kit,1,15000,SEK,purchase_ex_vat,SYN-ORDER-001
+DEMO-SUPPLIER,DEMO-ORDER-001,4,DEMO-P-001,000TRANS,piece,1,18000,SEK,purchase_ex_vat,SYN-ORDER-001

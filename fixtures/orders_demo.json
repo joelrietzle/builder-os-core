@@ -1,0 +1,64 @@
+{
+  "schema_version": "4-fixture-1",
+  "synthetic": true,
+  "currency": "SEK",
+  "warning": "Påhittade produkter, priser, tider och byggförutsättningar. Endast utvecklingsdata; ingen verklig katalog eller bygganvisning.",
+  "orders": [
+    {
+      "supplier_id": "DEMO-SUPPLIER",
+      "order_number": "DEMO-ORDER-001",
+      "project_id": "DEMO-P-001",
+      "user_confirmed": true,
+      "amount_basis": "purchase_ex_vat",
+      "lines": [
+        {
+          "line_id": "1",
+          "sku": "000FLOOR-A",
+          "order_unit": "pack",
+          "quantity": "10",
+          "unit_price_minor": 55000
+        },
+        {
+          "line_id": "2",
+          "sku": "000SKIRT",
+          "order_unit": "piece",
+          "quantity": "10",
+          "unit_price_minor": 9600
+        },
+        {
+          "line_id": "3",
+          "sku": "000MOUNT",
+          "order_unit": "kit",
+          "quantity": "1",
+          "unit_price_minor": 15000
+        },
+        {
+          "line_id": "4",
+          "sku": "000TRANS",
+          "order_unit": "piece",
+          "quantity": "1",
+          "unit_price_minor": 18000
+        }
+      ],
+      "source_ref": "SYN-ORDER-001"
+    }
+  ],
+  "document_aliases": [
+    {
+      "document_id": "SYN-ORDER-001",
+      "kind": "order_confirmation",
+      "order_number": "DEMO-ORDER-001"
+    },
+    {
+      "document_id": "SYN-INVOICE-001",
+      "kind": "invoice",
+      "order_number": "DEMO-ORDER-001"
+    }
+  ],
+  "order_history_confirmed_complete": true,
+  "eligible_for_current_job": true,
+  "allocated_stock_units": [],
+  "delivery_state": "not_recorded",
+  "skirting_cut_state": "confirmed_uncut",
+  "scenario_note": "De två dokumenten hänvisar till samma fyra orderrader. Ingen ytterligare order skapas. Registrerad beställning bevisar inte leverans."
+}

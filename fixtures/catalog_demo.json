@@ -1,0 +1,73 @@
+{
+  "schema_version": "4-fixture-1",
+  "synthetic": true,
+  "currency": "SEK",
+  "warning": "Påhittade produkter, priser, tider och byggförutsättningar. Endast utvecklingsdata; ingen verklig katalog eller bygganvisning.",
+  "supplier_id": "DEMO-SUPPLIER",
+  "price_book_id": "DEMO-PRICE-R1",
+  "amount_basis": "purchase_ex_vat",
+  "reviewed_for": "synthetic_fixture_only",
+  "products": [
+    {
+      "sku": "000FLOOR-A",
+      "name": "DEMO Golv A",
+      "role": "floor",
+      "order_unit": "pack",
+      "coverage_m2": "2.20",
+      "purchase_price_minor": 55000,
+      "price_unit": "pack",
+      "integrated_acoustic_backing": true,
+      "additional_foam_allowed": false,
+      "source_ref": "SYN-CAT-A"
+    },
+    {
+      "sku": "000FLOOR-B",
+      "name": "DEMO Golv B",
+      "role": "floor",
+      "order_unit": "pack",
+      "coverage_m2": "2.50",
+      "purchase_price_minor": 85000,
+      "price_unit": "pack",
+      "integrated_acoustic_backing": true,
+      "additional_foam_allowed": false,
+      "source_ref": "SYN-CAT-B"
+    },
+    {
+      "sku": "000SKIRT",
+      "name": "DEMO Sockel",
+      "role": "skirting",
+      "order_unit": "piece",
+      "length_m": "2.40",
+      "purchase_price_minor": 9600,
+      "price_unit": "piece",
+      "source_ref": "SYN-CAT-S"
+    },
+    {
+      "sku": "000MOUNT",
+      "name": "DEMO Monteringskit",
+      "role": "mounting",
+      "order_unit": "kit",
+      "purchase_price_minor": 15000,
+      "price_unit": "kit",
+      "source_ref": "SYN-CAT-M"
+    },
+    {
+      "sku": "000TRANS",
+      "name": "DEMO Övergång",
+      "role": "transition",
+      "order_unit": "piece",
+      "purchase_price_minor": 18000,
+      "price_unit": "piece",
+      "source_ref": "SYN-CAT-T"
+    },
+    {
+      "sku": "000FOAM",
+      "name": "DEMO Extra foam — felvalstest",
+      "role": "acoustic_underlay",
+      "order_unit": "roll",
+      "purchase_price_minor": 25000,
+      "price_unit": "roll",
+      "source_ref": "SYN-CAT-X"
+    }
+  ]
+}

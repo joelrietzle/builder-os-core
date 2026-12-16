@@ -1,0 +1,266 @@
+{
+  "schema_version": "4-fixture-1",
+  "synthetic": true,
+  "currency": "SEK",
+  "warning": "Påhittade produkter, priser, tider och byggförutsättningar. Endast utvecklingsdata; ingen verklig katalog eller bygganvisning.",
+  "note": "Facit är synligt utvecklingsunderlag, inte blind utvärdering eller bevis för kundnytta. Belopp i heltalsöre, kvantiteter i decimalsträngar.",
+  "results": {
+    "V4-01": {
+      "calculation": {
+        "net_area_m2": "20",
+        "required_area_m2": "21.40",
+        "floor_packs": 10,
+        "planned_purchase_coverage_m2": "22.00",
+        "skirting_net_m": "17",
+        "skirting_pieces": 10,
+        "skirting_planned_purchase_m": "24.0",
+        "labor_hours": "10.20",
+        "material_cost_minor": 679000,
+        "material_sales_minor": 814800,
+        "labor_sales_minor": 663000,
+        "internal_labor_cost_minor": 357000,
+        "fixed_cost_minor": 100000,
+        "fixed_sales_minor": 100000,
+        "sales_ex_vat_minor": 1577800,
+        "stated_direct_cost_minor": 1136000,
+        "contribution_minor": 441800
+      },
+      "quote_vat_minor": 394450,
+      "quote_incl_vat_minor": 1972250,
+      "eligible_floor_packs": 10,
+      "ordered_coverage_m2": "22.00",
+      "additional_floor_packs": 0,
+      "order_total_minor": 679000,
+      "accepted_sales_ex_vat_minor": 1577800,
+      "delivered_floor_packs": null
+    },
+    "V4-02": {
+      "calculation": {
+        "net_area_m2": "24",
+        "required_area_m2": "25.68",
+        "floor_packs": 12,
+        "planned_purchase_coverage_m2": "26.40",
+        "skirting_net_m": "19",
+        "skirting_pieces": 10,
+        "skirting_planned_purchase_m": "24.0",
+        "labor_hours": "11.60",
+        "material_cost_minor": 789000,
+        "material_sales_minor": 946800,
+        "labor_sales_minor": 754000,
+        "internal_labor_cost_minor": 406000,
+        "fixed_cost_minor": 100000,
+        "fixed_sales_minor": 100000,
+        "sales_ex_vat_minor": 1800800,
+        "stated_direct_cost_minor": 1295000,
+        "contribution_minor": 505800
+      },
+      "proposed_customer_delta_minor": 223000,
+      "accepted_customer_price_until_new_acceptance_minor": 1577800,
+      "eligible_floor_packs": 10,
+      "ordered_coverage_m2": "22.00",
+      "additional_floor_packs": 2,
+      "additional_floor_purchase_minor": 110000,
+      "additional_skirting_pieces": 0,
+      "status": "proposed_not_accepted"
+    },
+    "V4-03": {
+      "required_floor_packs": 10,
+      "recorded_order_count": 0,
+      "eligible_floor_packs": 0,
+      "confirmed_additional_floor_packs": null,
+      "purchase_status": "underlag_only",
+      "question": "Har du beställt material till jobbet redan? Bekräfta historiken före kompletteringsförslag."
+    },
+    "V4-04": {
+      "unique_orders": 1,
+      "unique_order_lines": 4,
+      "eligible_floor_packs": 10,
+      "order_total_minor": 679000,
+      "additional_floor_packs_for_R1": 0
+    },
+    "V4-05": {
+      "required_floor_packs": 12,
+      "known_recorded_floor_packs": 10,
+      "confirmed_additional_floor_packs": null,
+      "blocker": "incomplete_order_history",
+      "question": "Bekräfta samtliga relevanta order och deras tilldelning."
+    },
+    "V4-06": {
+      "required_floor_B_packs": 9,
+      "floor_B_coverage_m2": "22.50",
+      "eligible_floor_B_packs": 0,
+      "theoretical_new_B_purchase_packs": 9,
+      "old_A_packs_committed": 10,
+      "theoretical_sales_if_B_selected_before_any_purchase_minor": 1835800,
+      "proposed_customer_delta_minor": null,
+      "automatic_credit_minor": null,
+      "automatic_return": false,
+      "blocker": "old_material_disposition_and_commercial_change_need_review"
+    },
+    "V4-07": {
+      "ready_purchase_export_allowed": false,
+      "ready_quote_export_allowed": false,
+      "blocker": "extra_acoustic_underlay_incompatible_with_fixture_floor",
+      "silently_delete_component": false
+    },
+    "V4-08": {
+      "floor_packs": null,
+      "full_customer_total_minor": null,
+      "ready_purchase_export_allowed": false,
+      "blocker": "missing_coverage_per_package"
+    },
+    "V4-09": {
+      "normalized_purchase_price_per_pack_minor": 55000,
+      "calculation_equals": "V4-01.calculation",
+      "sku_must_remain_text": "000FLOOR-A"
+    },
+    "V4-10": {
+      "actual_material_cost_minor": 699000,
+      "material_cost_variance_minor": 20000,
+      "accepted_customer_price_minor": 1577800,
+      "customer_change_minor": 0,
+      "forecast_stated_direct_cost_minor": 1156000,
+      "forecast_contribution_minor": 421800,
+      "cost_basis": "all_material_order_lines_actual;labor_and_fixed_costs_original_estimates"
+    },
+    "V4-11": {
+      "sales_ex_vat_minor": 1577800,
+      "internal_labor_cost_minor": null,
+      "full_stated_direct_cost_minor": null,
+      "contribution_minor": null,
+      "known_material_and_fixed_cost_subtotal_minor": 779000,
+      "ready_customer_quote_allowed": true,
+      "display": "Kundpris beräknat. Fullständig kostnadsbild saknas: intern timkostnad."
+    },
+    "V4-12": {
+      "calculation": {
+        "net_area_m2": "30",
+        "required_area_m2": "32.10",
+        "floor_packs": 15,
+        "planned_purchase_coverage_m2": "33.00",
+        "skirting_net_m": "21",
+        "skirting_pieces": 11,
+        "skirting_planned_purchase_m": "26.4",
+        "labor_hours": "13.60",
+        "material_cost_minor": 963600,
+        "material_sales_minor": 1156320,
+        "labor_sales_minor": 884000,
+        "internal_labor_cost_minor": 476000,
+        "fixed_cost_minor": 100000,
+        "fixed_sales_minor": 100000,
+        "sales_ex_vat_minor": 2140320,
+        "stated_direct_cost_minor": 1539600,
+        "contribution_minor": 600720
+      },
+      "accepted_base_revision": "R2",
+      "accepted_price_until_R3_acceptance_minor": 1800800,
+      "proposed_customer_delta_vs_R2_minor": 339520,
+      "cumulative_sales_delta_vs_R1_minor": 562520,
+      "committed_floor_packs": 12,
+      "additional_floor_packs": 3,
+      "additional_skirting_pieces": 1,
+      "historical_R1_quote_minor": 1577800,
+      "historical_R2_quote_minor": 1800800
+    },
+    "V4-13": {
+      "required_floor_packs": 8,
+      "committed_floor_packs": 10,
+      "additional_floor_packs": 0,
+      "excess_floor_packs": 2,
+      "required_skirting_pieces": 8,
+      "excess_skirting_pieces": 2,
+      "proposed_customer_credit_minor": null,
+      "automatic_refund": false,
+      "blocker": "scope_reduction_execution_and_committed_cost_review"
+    },
+    "V4-14": {
+      "old_cutplan_approval_valid": false,
+      "conservative_recalculation_pieces": 10,
+      "ready_export_from_stale_cutplan_allowed": false,
+      "question": "Granska ny kapplan eller godkänn den konservativa mängden för R2."
+    },
+    "V4-15": {
+      "coverage_m2": null,
+      "unresolved_claims_m2": [
+        "2.20",
+        "2.40"
+      ],
+      "ready_purchase_export_allowed": false,
+      "silent_latest_source_wins": false,
+      "blocker": "unresolved_product_fact_conflict"
+    },
+    "V4-16": {
+      "floor_packs": 10,
+      "floor_purchase_amount_minor": null,
+      "full_customer_total_minor": null,
+      "ready_quote_export_allowed": false,
+      "draft_unpriced_purchase_list_allowed": true,
+      "blocker": "missing_material_price_for_current_sales_policy"
+    },
+    "V4-17": {
+      "rounded_line_amounts_minor": [
+        1,
+        1,
+        -1
+      ],
+      "total_minor": 1
+    },
+    "V4-18": {
+      "required_content": [
+        "scope",
+        "sales_lines",
+        "price_basis",
+        "project_revision",
+        "synthetic_label"
+      ],
+      "forbidden_content": [
+        "internal_hour_cost",
+        "purchase_unit_price",
+        "material_markup",
+        "contribution",
+        "other_company_data"
+      ],
+      "sales_ex_vat_minor": 1577800
+    },
+    "V4-19": {
+      "additional_floor_packs": 2,
+      "automatic_additional_skirting_pieces": null,
+      "blocker": "revised_skirting_cut_and_purchase_plan_required",
+      "assume_zero_skirting_purchase": false
+    },
+    "V4-20": {
+      "calculation": {
+        "net_area_m2": "30",
+        "required_area_m2": "32.10",
+        "floor_packs": 15,
+        "planned_purchase_coverage_m2": "33.00",
+        "skirting_net_m": "21",
+        "skirting_pieces": 11,
+        "skirting_planned_purchase_m": "26.4",
+        "labor_hours": "13.60",
+        "material_cost_minor": 963600,
+        "material_sales_minor": 1156320,
+        "labor_sales_minor": 884000,
+        "internal_labor_cost_minor": 476000,
+        "fixed_cost_minor": 100000,
+        "fixed_sales_minor": 100000,
+        "sales_ex_vat_minor": 2140320,
+        "stated_direct_cost_minor": 1539600,
+        "contribution_minor": 600720
+      },
+      "accepted_base_revision": "R1",
+      "accepted_price_until_new_acceptance_minor": 1577800,
+      "proposed_customer_delta_vs_R1_minor": 562520,
+      "pending_R2_proposal_replaced": true,
+      "committed_floor_packs": 10,
+      "additional_floor_packs": 5,
+      "additional_skirting_pieces": 1,
+      "never_sum_pending_deltas": true
+    },
+    "V4-21": {
+      "reviewed_cut_length_m": "2.42",
+      "skirting_pieces": 2,
+      "labor_basis_net_m": "2.40"
+    }
+  }
+}
