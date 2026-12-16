@@ -1,2 +1,6 @@
 /target
 .env*
+
+/planner.html
+
+node_modules/

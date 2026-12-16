@@ -12,5 +12,8 @@ jobs:
           persist-credentials: false
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
-      - run: cargo test --locked
+      - run: cargo test --locked --all-targets
       - run: cargo run --locked -- 2 10
+      - run: cargo run --locked --example planner > planner.html
+      - run: node tests/plan-geometry.mjs
+      - run: node tests/lind-pixels.mjs

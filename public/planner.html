@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+    />
+    <title>Room study · Builder OS</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f4ee;
+        color: #273d36;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1180px;
+        padding: 26px 36px;
+        margin: auto;
+      }
+      header,
+      .row,
+      .summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid #cccfc6;
+        padding-bottom: 16px;
+      }
+      header b {
+        font-size: 20px;
+        letter-spacing: -0.7px;
+      }
+      small,
+      label,
+      header span,
+      .tag {
+        font:
+          600 11px/1.6 ui-monospace,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+      }
+      h1 {
+        font:
+          normal clamp(36px, 4vw, 55px)/1.1 Georgia,
+          serif;
+        letter-spacing: -1.6px;
+        margin: 26px 0 20px;
+      }
+      h2 {
+        font-size: 22px;
+        margin: 0;
+        letter-spacing: -0.6px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        gap: 22px;
+      }
+      .visual,
+      aside,
+      section {
+        border-radius: 16px;
+        background: white;
+        border: 1px solid #dedfd5;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      button,
+      select {
+        cursor: pointer;
+        background: white;
+        font: 500 14px system-ui;
+        color: inherit;
+        padding: 9px 14px;
+        border: 1px solid #c9cfc5;
+        border-radius: 8px;
+        max-width: 100%;
+      }
+      button[aria-pressed="true"] {
+        color: white;
+        background: #254e42;
+        border-color: #254e42;
+      }
+      button:hover,
+      select:hover {
+        border-color: #254e42;
+      }
+      aside,
+      section {
+        padding: 24px;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        padding: 13px 18px;
+        font-size: 13px;
+      }
+      .choices {
+        display: flex;
+        gap: 8px;
+        margin: 7px 0 15px;
+        flex-wrap: wrap;
+      }
+      .cost {
+        padding: 11px 0 5px;
+        border-top: 1px solid #e8e7e0;
+      }
+      .cost b {
+        font-variant-numeric: tabular-nums;
+      }
+      p {
+        margin: 6px 0 0;
+        font-size: 14px;
+        color: #597169;
+      }
+      .tag {
+        padding: 5px 11px;
+        border-radius: 20px;
+        background: #d9ebde;
+      }
+      .late,
+      .blocked {
+        background: #ffdfc8;
+        color: #843c1a;
+      }
+      section {
+        margin-top: 20px;
+      }
+      .summary {
+        margin: 16px 0 10px;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+        gap: 5px;
+      }
+      .step {
+        background: #edf1eb;
+        border-top: 4px solid #4f7d68;
+        padding: 10px 6px;
+        font-size: 13px;
+      }
+      .step:last-child {
+        border-color: #bd7138;
+        background: #fbefe0;
+      }
+      .step strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+      footer {
+        padding: 15px 0;
+        color: #526960;
+        font-size: 12px;
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        main {
+          padding: 16px;
+        }
+        aside,
+        section {
+          padding: 18px;
+        }
+        .steps {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>◩ &nbsp;Builder OS</b
+        ><span>Room planner &nbsp; / &nbsp; Synthetic study</span>
+      </header>
+      <div class="row">
+        <h1>Walls, floors &amp; delivery</h1>
+        <label
+          >Room &nbsp;<select id="size">
+            <option value="5000">Living room · 20 m²</option>
+            <option value="4000">Studio · 16 m²</option>
+          </select></label
+        >
+      </div>
+      <div class="layout">
+        <figure class="visual">
+          <canvas
+            id="scene"
+            width="960"
+            height="488"
+            aria-label="Illustration of the selected finishes"
+          ></canvas>
+          <figcaption class="row">
+            <span id="measure"></span
+            ><button type="button" id="view">Inspect floor plan</button>
+          </figcaption>
+        </figure>
+        <aside>
+          <label>01 / Wall finish</label>
+          <div class="choices" role="group" aria-label="Wall finish">
+            <button data-shade="white">Chalk white</button
+            ><button data-shade="linen">Warm linen</button>
+          </div>
+          <label>02 / Floor finish</label>
+          <div class="choices" role="group" aria-label="Floor finish">
+            <button data-floor="A">Natural oak</button
+            ><button data-floor="B">Smoked oak</button>
+          </div>
+          <div aria-live="polite">
+            <div class="row cost">Wall estimate <b id="wall"></b></div>
+            <p id="paint"></p>
+            <div class="row cost">Floor estimate <b id="floor"></b></div>
+            <p id="packs"></p>
+          </div>
+          <p>Separate estimates · SEK incl. VAT</p>
+        </aside>
+      </div>
+      <section>
+        <div class="row">
+          <h2>Delivery &amp; work sequence</h2>
+          <label
+            >Scenario &nbsp;<select id="incident">
+              <option value="normal">Normal supply</option>
+              <option value="late_floor">Late flooring</option>
+              <option value="drying">Slower drying</option>
+              <option value="separate">Split delivery</option>
+              <option value="no_receiver">No receiver</option>
+            </select></label
+          >
+        </div>
+        <div aria-live="polite">
+          <div class="summary">
+            <span id="status" class="tag"></span><span id="route"></span
+            ><span>Target · 29 Dec 2026</span>
+          </div>
+          <div class="steps" id="steps"></div>
+        </div>
+      </section>
+      <footer>
+        Illustration only. Fixed test calendar starts 15 Dec 2026 · Stockholm.
+        No order, reservation or confirmed quote.
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      /* REPORTS */
+    </script>
+    <script type="module">
+      /* MODULES */
+      const cases = JSON.parse(document.getElementById("data").textContent);
+      const el = (id) => document.getElementById(id),
+        ctx = el("scene").getContext("2d");
+      let floor = "A",
+        shade = "linen",
+        blueprint = false;
+      const costs = (v) =>
+        new Intl.NumberFormat("en-GB", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }).format(v / 100) + " SEK";
+      function rect(x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(x, y, w, h);
+      }
+      function drawRoom(room) {
+        const w = 960,
+          h = 488,
+          edge = room.length === 5000 ? 145 : 205;
+        const mask = new Uint8Array(w * h),
+          source = new Uint8ClampedArray(w * h * 4);
+        for (let y = 0; y < h; y++)
+          for (let x = 0; x < w; x++) {
+            const i = y * w + x,
+              side = Math.max(0, edge - Math.min(x, w - x)) / edge;
+            const isFloor = y > 315 + side * 94;
+            mask[i] = isFloor ? 2 : 1;
+            const light =
+              (side > 0 ? 136 : 208) + 18 * Math.cos(x / 200) - y / 12;
+            const value = isFloor ? 170 + 28 * Math.cos((x - y) / 170) : light;
+            source.set([value, value, value, 255], i * 4);
+          }
+        ctx.putImageData(
+          new ImageData(
+            render(source, w, h, mask, { floor, shade }, 0.53),
+            w,
+            h,
+          ),
+          0,
+          0,
+        );
+        rect(edge, 307, 960 - 2 * edge, 9, "#faf6e9");
+        // The window, bench and plant are illustrative overlays, never measurements.
+        rect(263, 48, 240, 172, "#fefcf0");
+        rect(273, 58, 220, 152, "#bfdbda");
+        rect(273, 172, 220, 38, "#889e80");
+        rect(379, 50, 8, 168, "white");
+        rect(268, 129, 228, 7, "white");
+        rect(257, 217, 253, 9, "#eee8d8");
+        rect(587, 80, 99, 128, "#835331");
+        rect(593, 86, 87, 116, "#fff6df");
+        ctx.beginPath();
+        ctx.arc(636, 131, 32, 0, Math.PI * 2);
+        ctx.fillStyle = "#bd6543";
+        ctx.fill();
+        rect(604, 148, 65, 41, "#254f45");
+        ctx.fillStyle = "#44382540";
+        ctx.beginPath();
+        ctx.ellipse(493, 366, 309, 21, 0, 0, Math.PI * 2);
+        ctx.fill();
+        for (const x of [269, 564]) rect(x, 324, 13, 39, "#5e402a");
+        function rounded(x, y, w, h, r, c) {
+          ctx.fillStyle = c;
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, r);
+          ctx.fill();
+        }
+        rounded(244, 239, 361, 98, 20, "#3b5f55");
+        rounded(261, 243, 156, 62, 12, "#547c6e");
+        rounded(421, 243, 160, 62, 12, "#547c6e");
+        rounded(259, 305, 330, 24, 10, "#77a08a");
+        rounded(236, 279, 36, 64, 9, "#34584e");
+        rounded(567, 279, 42, 64, 9, "#34584e");
+        rounded(291, 259, 55, 47, 10, "#ca714b");
+        rounded(493, 262, 52, 44, 10, "#f5e1b4");
+        for (const [x, y, a] of [
+          [748, 188, 0],
+          [714, 210, -0.75],
+          [776, 228, 0.8],
+          [719, 251, -1.1],
+          [777, 178, 0.5],
+        ]) {
+          ctx.strokeStyle = "#284a3b";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(751, 310);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(x, y, 18, 44, a, 0, Math.PI * 2);
+          ctx.fillStyle = "#356549";
+          ctx.fill();
+        }
+        rounded(714, 280, 76, 76, 13, "#b76040");
+        rect(709, 275, 86, 15, "#cd8157");
+      }
+      function planView(room) {
+        const d = 75,
+          s = 8;
+        rect(0, 0, 960, 488, "white");
+        for (const [x, w] of [
+          [d, d * 5],
+          [6 * d + s, 4 * d],
+        ]) {
+          rect(x - s, d - s, w + 2 * s, 4 * d + 2 * s, "#203934");
+          rect(x, d, w, 4 * d, "white");
+          rect(x + d, d - s, 112, s, "white");
+          rect(x + d, d - 4, 112, 1, "#203934");
+        }
+        for (const x of [d - s, 10 * d + s]) rect(x, 3 * d, s, d, "white");
+        const boxes = inspect(ctx.getImageData(0, 0, 960, 488));
+        const sizes = dimensions(boxes, { mm: 5000, px: d * 5 });
+        ctx.font = "25px system-ui";
+        ctx.textAlign = "center";
+        boxes.forEach((b, i) => {
+          const a = sizes[i];
+          rect(
+            b.x,
+            b.y,
+            b.w,
+            b.h,
+            a.length === room.length ? "#d9ebde" : "#f3f3ed",
+          );
+          ctx.fillStyle = "#203934";
+          ctx.fillText(
+            `${a.length} × ${a.width} mm`,
+            b.x + b.w / 2,
+            b.y + b.h / 2,
+          );
+        });
+        ctx.fillText(
+          "Raster check · known reference 5,000 mm / 375 px",
+          480,
+          443,
+        );
+      }
+      const taskNames = {
+        review: "Review",
+        combined: "Delivery",
+        paint_drop: "Paint in",
+        floor_drop: "Floor in",
+        coat_1: "Coat 1",
+        coat_2: "Coat 2",
+        dry: "Dry",
+        remove: "Remove",
+        install: "Install",
+        trim: "Trim",
+        handover: "Handover",
+      };
+      function update() {
+        const item = cases.find(
+          ({ report: { room: r } }) =>
+            r.floor === floor &&
+            r.shade === shade &&
+            r.length === Number(el("size").value),
+        );
+        const { report: r } = item,
+          p = item.plans[el("incident").value],
+          first = p.options[0];
+        for (const btn of document.querySelectorAll(".choices button"))
+          btn.setAttribute(
+            "aria-pressed",
+            String(btn.dataset.floor === floor || btn.dataset.shade === shade),
+          );
+        if (blueprint) planView(r.room);
+        else drawRoom(r.room);
+        el("measure").textContent =
+          `${r.room.length / 1000} × 4 m room · 2.5 m ceiling`;
+        el("view").textContent = blueprint
+          ? "View finishes"
+          : "Inspect floor plan";
+        el("wall").textContent = costs(r.wall.total);
+        el("floor").textContent = costs(r.floor.total);
+        el("paint").textContent =
+          `${r.wall.net_mm2 / 1e6} m² · ${r.wall.packed_ml / 1000} L paint · 2 coats`;
+        el("packs").textContent =
+          `${r.floor.lines.find((l) => l.sku === "000FLOOR-" + floor).quantity} packs · ${r.floor.fit.kg} kg floor load`;
+        el("route").textContent = first.blocked
+          ? "A receiver is required before scheduling."
+          : `${first.visits} ${first.visits === 1 ? "visit" : "visits"} · ${first.id === "shared" ? "Combined delivery" : "Staged deliveries"}`;
+        el("status").className = "tag " + p.status;
+        el("status").textContent =
+          p.status === "blocked"
+            ? "Blocked"
+            : (p.status === "late" ? "Late" : "On target") +
+              " · " +
+              first.finish;
+        el("steps").replaceChildren();
+        for (const t of first.steps ?? []) {
+          const node = document.createElement("div"),
+            label = document.createElement("strong");
+          node.className = "step";
+          label.textContent = taskNames[t.id];
+          node.append(
+            label,
+            new Date(t.start + "T12:00Z").toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "short",
+              timeZone: "UTC",
+            }),
+          );
+          el("steps").append(node);
+        }
+      }
+      for (const btn of document.querySelectorAll(".choices button"))
+        btn.onclick = () => {
+          shade = btn.dataset.shade ?? shade;
+          floor = btn.dataset.floor ?? floor;
+          update();
+        };
+      el("size").onchange = el("incident").onchange = update;
+      el("view").onclick = () => {
+        blueprint = !blueprint;
+        update();
+      };
+      update();
+    </script>
+  </body>
+</html>

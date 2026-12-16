@@ -1,0 +1,15 @@
+{
+  "id":"SYN-WALL-1", "version":"interior-1", "issued":"2026-12-15", "synthetic":true,
+  "basis":"SEK_sales_ex_vat_minor", "substrate":"matte", "coats":2,
+  "coverage_min":8, "coverage_max":10, "reserve_pct":10, "interval_h":6,
+  "work_per_m2":14500, "freight":35000, "disposal":18000,
+  "products":[
+    {"sku":"W-W10","name":"Vit matt · 10 l","role":"finish","unit":"can","size":10000,"price":89000,"source":"SYN-WHITE-1","shade":"white","batch":"V01","stock":5},
+    {"sku":"W-W25","name":"Vit matt · 2,5 l","role":"finish","unit":"can","size":2500,"price":28900,"source":"SYN-WHITE-1","shade":"white","batch":"V01","stock":6},
+    {"sku":"W-L10","name":"Linne matt · 10 l","role":"finish","unit":"can","size":10000,"price":99000,"source":"SYN-LINEN-1","shade":"linen","batch":"L01","stock":3},
+    {"sku":"W-L25","name":"Linne matt · 2,5 l","role":"finish","unit":"can","size":2500,"price":31900,"source":"SYN-LINEN-1","shade":"linen","batch":"L01","stock":6},
+    {"sku":"W-TAPE","name":"Maskering · 50 m","role":"mask","unit":"roll","size":50000,"price":7900,"source":"SYN-MASK-1","stock":20},
+    {"sku":"W-COVER","name":"Golvskydd · 25 m²","role":"cover","unit":"roll","size":25000000,"price":14500,"source":"SYN-COVER-1","stock":10},
+    {"sku":"W-KIT","name":"Roller, pensel och tråg","role":"tools","unit":"kit","size":1,"price":23900,"source":"SYN-TOOLS-1","stock":10}
+  ]
+}
